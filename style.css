@@ -1,0 +1,467 @@
+/* ================= GLOBAL ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#031b4e,#18004d);
+  min-height:100vh;
+  overflow-x:hidden;
+  color:white;
+}
+
+/* ================= BACKGROUND ================= */
+
+.bg-layer{
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  overflow:hidden;
+  z-index:-5;
+}
+
+.bg-glow{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:
+  radial-gradient(circle at top left,#00fff260,transparent 30%),
+  radial-gradient(circle at bottom right,#7b2fff70,transparent 30%);
+  z-index:-4;
+}
+
+.island{
+  position:absolute;
+  background:rgba(0,0,0,0.35);
+  border-radius:50%;
+  filter:blur(2px);
+}
+
+.island1{
+  width:260px;
+  height:120px;
+  top:10%;
+  left:5%;
+}
+
+.island2{
+  width:320px;
+  height:140px;
+  top:40%;
+  right:10%;
+}
+
+.island3{
+  width:280px;
+  height:130px;
+  bottom:10%;
+  left:30%;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+  display:flex;
+  min-height:100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+  width:90px;
+  background:rgba(0,0,40,0.45);
+  backdrop-filter:blur(15px);
+  border-right:1px solid rgba(255,255,255,0.08);
+  padding-top:30px;
+  position:fixed;
+  height:100vh;
+}
+
+.logo-box{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.logo-box img{
+  width:55px;
+  height:55px;
+  border-radius:18px;
+  box-shadow:0 0 25px #00fff2;
+}
+
+.sidebar ul{
+  list-style:none;
+}
+
+.sidebar ul li{
+  width:60px;
+  height:60px;
+  margin:18px auto;
+  border-radius:20px;
+  background:rgba(255,255,255,0.05);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.sidebar ul li:hover{
+  transform:scale(1.1);
+  background:linear-gradient(45deg,#00fff2,#6f00ff);
+  box-shadow:0 0 20px #00fff2;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+  margin-left:90px;
+  width:100%;
+  padding:25px;
+}
+
+/* ================= TOP BAR ================= */
+
+.topbar{
+  width:100%;
+  padding:18px 25px;
+  border-radius:25px;
+  background:linear-gradient(90deg,#00fff2,#0077ff,#a855f7);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:25px;
+  box-shadow:0 0 30px rgba(0,255,255,0.35);
+}
+
+.stats{
+  display:flex;
+  gap:20px;
+  font-size:20px;
+  font-weight:700;
+}
+
+.logout-btn{
+  border:none;
+  padding:10px 20px;
+  border-radius:15px;
+  background:white;
+  color:#111;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.logout-btn:hover{
+  transform:scale(1.05);
+}
+
+/* ================= CARD ================= */
+
+.card{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  padding:25px;
+  margin-bottom:25px;
+  box-shadow:0 0 25px rgba(0,255,255,0.08);
+}
+
+.card h2{
+  margin-bottom:18px;
+  font-size:34px;
+}
+
+/* ================= INPUTS ================= */
+
+input,
+textarea{
+  width:100%;
+  border:none;
+  outline:none;
+  padding:18px;
+  border-radius:18px;
+  margin-top:15px;
+  background:rgba(255,255,255,0.08);
+  color:white;
+  font-size:17px;
+}
+
+textarea{
+  min-height:120px;
+  resize:none;
+}
+
+input::placeholder,
+textarea::placeholder{
+  color:#ccc;
+}
+
+/* ================= BUTTON ================= */
+
+button{
+  width:100%;
+  border:none;
+  margin-top:18px;
+  padding:18px;
+  border-radius:18px;
+  background:linear-gradient(90deg,#00fff2,#0066ff,#d946ef);
+  color:white;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.02);
+  box-shadow:0 0 20px #00fff2;
+}
+
+/* ================= GOAL ================= */
+
+.goal-title{
+  margin-top:18px;
+  font-size:28px;
+  color:#00fff2;
+  font-weight:700;
+}
+
+/* ================= STEP CARD ================= */
+
+.step-card{
+  width:100%;
+  padding:18px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.05);
+  margin-top:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  transition:0.3s;
+}
+
+.step-left{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.step-card input{
+  width:25px;
+  height:25px;
+}
+
+.completed{
+  background:linear-gradient(45deg,#00fff2,#6f00ff);
+  animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+  from{
+    box-shadow:0 0 10px #00fff2;
+  }
+
+  to{
+    box-shadow:0 0 30px #6f00ff;
+  }
+}
+
+/* ================= NOTES ================= */
+
+.note-card{
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:20px;
+  margin-top:15px;
+  line-height:1.6;
+}
+
+/* ================= TODOS ================= */
+
+.todo-card{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  background:rgba(255,255,255,0.05);
+  padding:18px;
+  border-radius:20px;
+  margin-top:15px;
+}
+
+/* ================= ROADMAP ================= */
+
+.roadmap{
+  position:relative;
+  margin-top:30px;
+  padding:40px 0;
+}
+
+.road-line{
+  position:absolute;
+  left:50%;
+  top:0;
+  width:12px;
+  height:100%;
+  transform:translateX(-50%);
+  background:linear-gradient(#00fff2,#6f00ff);
+  border-radius:20px;
+  box-shadow:0 0 20px #00fff2;
+}
+
+.road-node{
+  width:240px;
+  margin:40px auto;
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+
+.road-circle{
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  margin:auto;
+  background:linear-gradient(45deg,#00fff2,#6f00ff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  font-weight:700;
+  box-shadow:0 0 30px #00fff2;
+}
+
+.road-node p{
+  margin-top:12px;
+  font-size:18px;
+}
+
+/* ================= TIMER ================= */
+
+.timer-box{
+  text-align:center;
+}
+
+.timer{
+  font-size:70px;
+  font-weight:800;
+  margin-top:20px;
+  color:#00fff2;
+  text-shadow:0 0 25px #00fff2;
+}
+
+/* ================= REWARD POPUP ================= */
+
+.reward-popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:linear-gradient(45deg,#00fff2,#6f00ff);
+  padding:25px 50px;
+  border-radius:20px;
+  font-size:30px;
+  font-weight:700;
+  z-index:999;
+  animation:popup 2s forwards;
+}
+
+@keyframes popup{
+
+  0%{
+    opacity:0;
+    transform:translate(-50%,-50%) scale(0.5);
+  }
+
+  20%{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+  }
+
+  100%{
+    opacity:0;
+    transform:translate(-50%,-70%) scale(1.2);
+  }
+}
+
+/* ================= LOGIN PAGE ================= */
+
+.container{
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.login-card{
+  width:420px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+  padding:40px;
+  border-radius:35px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(0,255,255,0.15);
+}
+
+.logo-text{
+  font-size:42px;
+  font-weight:800;
+  margin-bottom:12px;
+  background:linear-gradient(90deg,#00fff2,#6f00ff);
+ background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.sub-text{
+  color:#ddd;
+  margin-bottom:25px;
+}
+
+.link-btn{
+  color:#00fff2;
+  cursor:pointer;
+  font-weight:700;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+  .sidebar{
+    width:75px;
+  }
+
+  .main{
+    margin-left:75px;
+    padding:15px;
+  }
+
+  .topbar{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .card h2{
+    font-size:26px;
+  }
+
+  .timer{
+    font-size:50px;
+  }
+
+  .road-node{
+    width:180px;
+  }
+
+}

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FocusFlow</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg-layer">
+
+    <div class="bg-glow"></div>
+
+    <div class="island island1"></div>
+    <div class="island island2"></div>
+    <div class="island island3"></div>
+
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="logo-box">
+        <img src="icon-192.png">
+      </div>
+
+      <ul>
+
+        <li onclick="showSection('goalSection')">🎯</li>
+
+        <li onclick="showSection('stepsSection')">🪜</li>
+
+        <li onclick="showSection('notesSection')">📝</li>
+
+        <li onclick="showSection('todoSection')">📋</li>
+
+        <li onclick="showSection('roadmapSection')">🗺️</li>
+
+        <li onclick="showSection('focusSection')">⏰</li>
+
+      </ul>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- TOPBAR -->
+      <div class="topbar">
+
+        <div class="stats">
+
+          <span>❤️ <span id="hearts">5</span></span>
+
+          <span>⭐ <span id="stars">0</span></span>
+
+          <span>⚡ <span id="xp">0</span></span>
+
+          <span>🔥 <span id="streakCount">0</span></span>
+
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+          Logout
+        </button>
+
+      </div>
+
+      <!-- GOAL SECTION -->
+      <div id="goalSection" class="app-section">
+
+        <div class="card">
+
+          <h2>🎯 Goal</h2>
+
+          <input
+            type="text"
+            id="goalInput"
+            placeholder="Enter your main goal">
+
+          <button onclick="saveGoal()">
+            Set Goal
+          </button>
+
+          <div class="goal-title" id="goalTitle">
+            No Goal Yet
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- STEPS SECTION -->
+      <div id="stepsSection" class="app-section">
+
+        <div class="card">
+
+          <h2>🪜 Steps</h2>
+
+          <input
+            type="text"
+            id="stepInput"
+            placeholder="Add your next step">
+
+          <button onclick="addStep()">
+            Add Step
+          </button>
+
+          <div id="stepsList"></div>
+
+        </div>
+
+      </div>
+
+      <!-- NOTES SECTION -->
+      <div id="notesSection" class="app-section" style="display:none;">
+
+        <div class="card">
+
+          <h2>📝 Notes</h2>
+
+          <textarea
+            id="noteInput"
+            placeholder="Write your important notes here..."></textarea>
+
+          <button onclick="saveNote()">
+            Save Note
+          </button>
+
+          <div id="notesList"></div>
+
+        </div>
+
+      </div>
+
+      <!-- TODO SECTION -->
+      <div id="todoSection" class="app-section" style="display:none;">
+
+        <div class="card">
+
+          <h2>📋 To-Do List</h2>
+
+          <input
+            type="text"
+            id="todoInput"
+            placeholder="Add a task">
+
+          <button onclick="addTodo()">
+            Add Task
+          </button>
+
+          <div id="todoList"></div>
+
+        </div>
+
+      </div>
+
+      <!-- ROADMAP SECTION -->
+      <div id="roadmapSection" class="app-section" style="display:none;">
+
+        <div class="card">
+
+          <h2>🗺️ Route Map</h2>
+
+          <div class="roadmap" id="roadmap">
+
+            <div class="road-line"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FOCUS SECTION -->
+      <div id="focusSection" class="app-section" style="display:none;">
+
+        <div class="card timer-box">
+
+          <h2>⏰ Focus Timer</h2>
+
+          <div class="timer" id="timer">
+            25:00
+          </div>
+
+          <button onclick="startTimer()">
+            Start Focus Session
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div> 
+
+  <!-- SCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>

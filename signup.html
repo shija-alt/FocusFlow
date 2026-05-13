@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Sign Up - FocusFlow</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg-layer">
+
+    <div class="bg-glow"></div>
+
+    <div class="island island1"></div>
+
+    <div class="island island2"></div>
+
+    <div class="island island3"></div>
+
+  </div>
+
+  <!-- SIGNUP CONTAINER -->
+  <div class="container">
+
+    <div class="login-card">
+
+      <!-- APP ICON -->
+      <img
+        src="icon-192.png"
+        class="app-logo">
+
+      <!-- TITLE -->
+      <h1 class="logo-text">
+        Create Account 🚀
+      </h1>
+
+      <p class="sub-text">
+        Start your productivity journey.
+      </p>
+
+      <!-- EMAIL -->
+      <input
+        type="email"
+        id="email"
+        placeholder="Enter your email">
+
+      <!-- PASSWORD -->
+      <input
+        type="password"
+        id="password"
+        placeholder="Create password">
+
+      <!-- SIGNUP BUTTON -->
+      <button onclick="signup()">
+        Create Account
+      </button>
+
+      <!-- LOGIN LINK -->
+      <p class="bottom-text">
+
+        Already have an account?
+
+        <span
+          class="link-btn"
+          onclick="window.location.href='login.html'">
+
+          Login
+
+        </span>
+
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
