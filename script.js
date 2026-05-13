@@ -2,12 +2,10 @@
 
 // REPLACE WITH YOUR FIREBASE CONFIG
 const firebaseConfig = {
- apiKey: "AIzaSyCYkGQ-jOAhZk3f-H7KyJx-jpRzLXAd5hc",
-  authDomain: "focusflow-8d377.firebaseapp.com",
-  projectId: "focusflow-8d377",
-  storageBucket: "focusflow-8d377.firebasestorage.app",
-  messagingSenderId: "959275586598",
-  appId: "1:959275586598:web:a2778b4d1edd71ab4382e7"
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_DOMAIN",
+  projectId: "YOUR_PROJECT_ID"
+
 };
 
 firebase.initializeApp(firebaseConfig);
